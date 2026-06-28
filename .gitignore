@@ -1,0 +1,16 @@
+config.yaml
+config.local.yaml
+.xixicode/config.local.yaml
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mewcode/
+.idea/
+.vscode/
+.xixicode/
+.claude/
+CLAUDE.md

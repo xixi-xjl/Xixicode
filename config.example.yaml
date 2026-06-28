@@ -1,0 +1,45 @@
+# 复制为 ~/.xixicode/config.yaml 或项目内 .xixicode/config.yaml 后使用。
+# 也可复制为 .xixicode/config.local.yaml 存放本地私有配置（建议加入 .gitignore）。
+
+providers:
+  - name: anthropic
+    protocol: anthropic            # anthropic | openai | openai-compat
+    base_url: https://api.anthropic.com
+    api_key: "${ANTHROPIC_API_KEY}"
+    model: claude-sonnet-4-6
+    thinking: false
+    # context_window: 200000
+    # max_output_tokens: 8192
+
+  # - name: openai
+  #   protocol: openai
+  #   base_url: https://api.openai.com/v1
+  #   api_key: "${OPENAI_API_KEY}"
+  #   model: gpt-4o
+
+  # - name: my-proxy
+  #   protocol: openai-compat      # 第三方代理用这个
+  #   base_url: https://your-proxy.com/v1
+  #   api_key: "${OPENAI_API_KEY}"
+  #   model: claude-sonnet-4-6
+
+permission_mode: default           # default | acceptEdits | plan | bypassPermissions | dontAsk
+
+enable_fork: true
+enable_verification_agent: false
+enable_coordinator_mode: false
+teammate_mode: ""                  # 留空自动检测，或 "in-process"
+
+worktree:
+  symlink_directories: [node_modules, .venv, vendor]
+  stale_cleanup_interval: 3600
+  stale_cutoff_hours: 24
+
+mcp_servers:                       # 需要 Node.js + npx（可选）
+  - name: context7
+    command: npx
+    args: ["-y", "@upstash/context7-mcp"]
+
+# hooks:                           # 可选，见 xixicode/hooks/
+#   - event: PreToolUse
+#     ...
